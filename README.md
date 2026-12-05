@@ -392,7 +392,7 @@ In the Authorization tab:
 
 - Type: Basic Auth
 - Username: darija-user
-- Password: Your configured password
+- Password: the configured password
 
 In the Body tab, select raw and JSON.
 

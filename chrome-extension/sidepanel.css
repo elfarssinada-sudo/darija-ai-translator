@@ -1,0 +1,360 @@
+/* ==============================
+   GLOBAL STYLE
+   ============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #e83e8c;
+    --dark-pink: #cf1870;
+    --light-pink: #fdf0f7;
+    --light-blue: #eef5ff;
+    --text: #304050;
+    --muted: #788696;
+    --border: #efd8e5;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+
+    background: linear-gradient(
+            145deg,
+            #fce7f3,
+            #fdf5fa,
+            #edf5ff
+    );
+}
+
+/* ==============================
+   HEADER
+   ============================== */
+
+.header {
+    text-align: center;
+    padding: 25px 15px 12px;
+}
+
+.logo {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+    margin-bottom: 8px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 30px;
+    color: var(--dark-pink);
+}
+
+.subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* ==============================
+   MAIN CONTAINER
+   ============================== */
+
+.container {
+    padding: 12px 18px 24px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 20px;
+    margin-bottom: 18px;
+
+    box-shadow: 0 5px 20px rgba(
+            210, 100, 160, 0.06
+    );
+}
+
+/* ==============================
+   AUTHENTICATION
+   ============================== */
+
+.auth-card {
+    padding: 16px 20px;
+}
+
+.auth-card summary {
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark-pink);
+}
+
+.auth-content {
+    padding-top: 12px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 13px;
+    margin-bottom: 8px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+    background: #f8f9fc;
+    border: 1px solid #dfe4ed;
+    border-radius: 12px;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(
+            232, 62, 140, 0.1
+    );
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--dark-pink);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ==============================
+   TRANSLATION INPUT
+   ============================== */
+
+.target-language {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin: 15px 0;
+    padding: 12px;
+
+    background: var(--light-blue);
+    border-radius: 12px;
+
+    font-size: 13px;
+}
+
+.target-language strong {
+    color: #426695;
+}
+
+textarea {
+    min-height: 135px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.text-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 12px 0 22px;
+}
+
+.clear-button {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: var(--dark-pink);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#charCount {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#charCount.limit-exceeded {
+    color: #c62828;
+    font-weight: 600;
+}
+
+/* ==============================
+   TRANSLATE BUTTON
+   ============================== */
+
+.translate-button {
+    width: 100%;
+    border: none;
+    border-radius: 16px;
+    padding: 17px 10px;
+
+    background: linear-gradient(
+            110deg,
+            #ec4899,
+            #d91b77
+    );
+
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(
+            232, 62, 140, 0.22
+    );
+
+    transition: opacity 0.2s;
+}
+
+.translate-button:hover {
+    opacity: 0.9;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.helper-text {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* ==============================
+   TRANSLATION RESULT
+   ============================== */
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.result-header h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.copy-button {
+    border: none;
+    background: #fce7f3;
+    color: var(--dark-pink);
+    padding: 10px 17px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.translation-result {
+    min-height: 145px;
+    padding: 20px;
+
+    background: var(--light-pink);
+    border: 1px solid #f1cddd;
+    border-radius: 16px;
+
+    font-size: 22px;
+    line-height: 1.9;
+    color: #831843;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.translation-result.placeholder {
+    color: #9d426b;
+}
+
+/* ==============================
+   STATUS MESSAGES
+   ============================== */
+
+.status {
+    padding: 14px 16px;
+    margin-top: 14px;
+    border-radius: 14px;
+    border: 1px solid #dce5f4;
+
+    background: #f0f5ff;
+    color: #426695;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.status.success {
+    background: #eaf8ef;
+    border-color: #b8e3c5;
+    color: #237a41;
+}
+
+.status.error {
+    background: #fff0f0;
+    border-color: #f3c8c8;
+    color: #c62828;
+}
+
+.status.loading {
+    background: #fdf0f7;
+    border-color: #efd0e1;
+    color: var(--dark-pink);
+}
+
+/* ==============================
+   FOOTER
+   ============================== */
+
+footer {
+    text-align: center;
+    padding-top: 12px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* ==============================
+   SCROLLBAR
+   ============================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #efa1c9;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}

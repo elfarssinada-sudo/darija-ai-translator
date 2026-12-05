@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DarijaAI Translator</title>
+
+    <link rel="stylesheet" href="sidepanel.css">
+    <script src="sidepanel.js" defer></script>
+</head>
+
+<body>
+
+<header class="header">
+
+    <img
+            src="icons/icon-128.png"
+            class="logo"
+            alt="DarijaAI Logo"
+    >
+
+    <h1>DarijaAI</h1>
+
+    <p class="subtitle">
+        Your AI-powered Moroccan Darija translator
+    </p>
+
+</header>
+
+<main class="container">
+
+    <!-- Authentication section -->
+
+    <details class="card auth-card" id="authSection" open>
+
+        <summary>
+            🔐 Authentication
+        </summary>
+
+        <div class="auth-content">
+
+            <p class="helper-text">
+                Enter your credentials to access the REST API.
+            </p>
+
+            <label for="username">
+                Username
+            </label>
+
+            <input
+                    type="text"
+                    id="username"
+                    value="darija-user"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+            >
+
+            <label for="password">
+                Password
+            </label>
+
+            <div class="password-wrapper">
+
+                <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                >
+
+                <button
+                        type="button"
+                        id="togglePassword"
+                        class="password-toggle"
+                        aria-controls="password"
+                >
+                    Show
+                </button>
+
+            </div>
+
+        </div>
+
+    </details>
+
+    <!-- Translation input -->
+
+    <section class="card">
+
+        <label for="sourceLanguage">
+            Source language
+        </label>
+
+        <select id="sourceLanguage">
+
+            <option value="Auto">
+                Auto-detect
+            </option>
+
+            <option value="English">
+                English
+            </option>
+
+            <option value="French">
+                French
+            </option>
+
+        </select>
+
+        <div class="target-language">
+
+            <span>Translate to</span>
+
+            <strong>
+                Moroccan Darija 🇲🇦
+            </strong>
+
+        </div>
+
+        <label for="sourceText">
+            Text to translate
+        </label>
+
+        <textarea
+                id="sourceText"
+                placeholder="Type, paste or select text from a webpage..."
+                rows="7"
+        ></textarea>
+
+        <div class="text-actions">
+
+            <button
+                    type="button"
+                    id="clearButton"
+                    class="clear-button"
+            >
+                Clear
+            </button>
+
+            <span id="charCount">
+                0 / 2000
+            </span>
+
+        </div>
+
+        <button
+                type="button"
+                id="translateButton"
+                class="translate-button"
+        >
+            ✦ Translate to Darija
+        </button>
+
+        <p class="helper-text">
+            Tip: Select text on a webpage or right-click
+            selected text to translate it.
+        </p>
+
+    </section>
+
+    <!-- Translation result -->
+
+    <section class="card">
+
+        <div class="result-header">
+
+            <h2>Your translation</h2>
+
+            <button
+                    type="button"
+                    id="copyButton"
+                    class="copy-button"
+                    disabled
+            >
+                Copy
+            </button>
+
+        </div>
+
+        <div
+                id="translationResult"
+                class="translation-result placeholder"
+                dir="rtl"
+                lang="ar"
+        >الترجمة غادي تبان هنا...</div>
+
+    </section>
+
+    <!-- Status messages -->
+
+    <div
+            id="status"
+            class="status"
+            role="status"
+            aria-live="polite"
+    >
+        Enter your credentials and text to get started.
+    </div>
+
+    <footer>
+
+        <p>
+            AI-powered translation using our Java REST API.
+        </p>
+
+        <p>Powered by Gemini ✦</p>
+
+    </footer>
+
+</main>
+
+</body>
+</html>

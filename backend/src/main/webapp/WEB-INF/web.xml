@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+         https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>DarijaAI Translator</display-name>
+
+    <!-- Protect all application resources -->
+    <security-constraint>
+
+        <web-resource-collection>
+            <web-resource-name>
+                DarijaAI Protected Resources
+            </web-resource-name>
+
+            <url-pattern>/*</url-pattern>
+        </web-resource-collection>
+
+        <auth-constraint>
+            <role-name>translator</role-name>
+        </auth-constraint>
+
+    </security-constraint>
+
+    <!-- Declare the authentication method -->
+    <login-config>
+        <auth-method>BASIC</auth-method>
+        <realm-name>ApplicationRealm</realm-name>
+    </login-config>
+
+    <!-- Declare the application security role -->
+    <security-role>
+        <description>
+            Users authorized to translate text into Moroccan Darija
+        </description>
+
+        <role-name>translator</role-name>
+    </security-role>
+
+</web-app>

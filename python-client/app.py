@@ -23,6 +23,7 @@ ERROR = "#DC2626"
 
 MAX_LENGTH = 2000
 
+
 class DarijaAIApp:
 
     def __init__(self, root):
@@ -57,15 +58,24 @@ class DarijaAIApp:
         main.pack(
             fill="both",
             expand=True,
-            padx=24,
-            pady=20
+            padx=18,
+            pady=12
         )
 
-        # Header
+        # Only the translation panels expand vertically.
+        # The header, button and status keep their space.
+
+        main.columnconfigure(0, weight=1)
+        main.rowconfigure(2, weight=1)
 
         header = tk.Frame(main, bg=BACKGROUND)
 
-        header.pack(fill="x", pady=(0, 20))
+        header.grid(
+            row=0,
+            column=0,
+            sticky="ew",
+            pady=(0, 12)
+        )
 
         logo_path = (
                 Path(__file__).resolve().parent
@@ -88,11 +98,17 @@ class DarijaAIApp:
             bd=0
         ).pack(side="left", padx=(0, 14))
 
-        branding = tk.Frame(header, bg=BACKGROUND)
+        branding = tk.Frame(
+            header,
+            bg=BACKGROUND
+        )
 
         branding.pack(side="left")
 
-        title = tk.Frame(branding, bg=BACKGROUND)
+        title = tk.Frame(
+            branding,
+            bg=BACKGROUND
+        )
 
         title.pack(anchor="w")
 
@@ -130,21 +146,28 @@ class DarijaAIApp:
             pady=8
         ).pack(side="right")
 
+
+
         auth = tk.Frame(
             main,
             bg=WHITE,
             padx=18,
-            pady=15
+            pady=10
         )
 
-        auth.pack(fill="x", pady=(0, 18))
+        auth.grid(
+            row=1,
+            column=0,
+            sticky="ew",
+            pady=(0, 12)
+        )
 
         auth.columnconfigure(0, weight=1)
         auth.columnconfigure(1, weight=1)
 
         tk.Label(
             auth,
-            text="Secure connection",
+            text="Authentication",
             font=("Segoe UI", 13, "bold"),
             bg=WHITE,
             fg=TEXT
@@ -161,14 +184,22 @@ class DarijaAIApp:
             text="Username",
             bg=WHITE,
             fg=TEXT
-        ).grid(row=1, column=0, sticky="w")
+        ).grid(
+            row=1,
+            column=0,
+            sticky="w"
+        )
 
         tk.Label(
             auth,
             text="Password",
             bg=WHITE,
             fg=TEXT
-        ).grid(row=1, column=1, sticky="w")
+        ).grid(
+            row=1,
+            column=1,
+            sticky="w"
+        )
 
         self.username = tk.Entry(
             auth,
@@ -187,7 +218,10 @@ class DarijaAIApp:
             ipady=6
         )
 
-        password_frame = tk.Frame(auth, bg=WHITE)
+        password_frame = tk.Frame(
+            auth,
+            bg=WHITE
+        )
 
         password_frame.grid(
             row=2,
@@ -225,26 +259,44 @@ class DarijaAIApp:
             ipady=5
         )
 
-        panels = tk.Frame(main, bg=BACKGROUND)
 
-        panels.pack(fill="both", expand=True)
+        panels = tk.Frame(
+            main,
+            bg=BACKGROUND
+        )
 
-        panels.columnconfigure(
-            0, weight=1, uniform="panel"
+        panels.grid(
+            row=2,
+            column=0,
+            sticky="nsew"
         )
 
         panels.columnconfigure(
-            1, weight=1, uniform="panel"
+            0,
+            weight=1,
+            uniform="panel"
+        )
+
+        panels.columnconfigure(
+            1,
+            weight=1,
+            uniform="panel"
         )
 
         panels.rowconfigure(0, weight=1)
 
         left = tk.Frame(
-            panels, bg=WHITE, padx=15, pady=15
+            panels,
+            bg=WHITE,
+            padx=15,
+            pady=15
         )
 
         right = tk.Frame(
-            panels, bg=WHITE, padx=15, pady=15
+            panels,
+            bg=WHITE,
+            padx=15,
+            pady=15
         )
 
         left.grid(
@@ -260,6 +312,7 @@ class DarijaAIApp:
             sticky="nsew",
             padx=(8, 0)
         )
+
 
         tk.Label(
             left,
@@ -292,7 +345,7 @@ class DarijaAIApp:
             left,
             wrap="word",
             font=("Segoe UI", 12),
-            height=8,
+            height=4,
             width=1,
             bg=WHITE,
             fg=TEXT,
@@ -314,9 +367,15 @@ class DarijaAIApp:
 
         self.source_text.edit_modified(False)
 
-        source_bottom = tk.Frame(left, bg=WHITE)
+        source_bottom = tk.Frame(
+            left,
+            bg=WHITE
+        )
 
-        source_bottom.pack(fill="x", pady=(10, 0))
+        source_bottom.pack(
+            fill="x",
+            pady=(10, 0)
+        )
 
         self.clear_button = tk.Button(
             source_bottom,
@@ -354,13 +413,16 @@ class DarijaAIApp:
             fg=BLUE,
             font=("Segoe UI", 11),
             pady=5
-        ).pack(fill="x", pady=10)
+        ).pack(
+            fill="x",
+            pady=10
+        )
 
         self.output = ScrolledText(
             right,
             wrap="word",
             font=("Tahoma", 15),
-            height=8,
+            height=4,
             width=1,
             bg=BACKGROUND,
             fg="#831843",
@@ -400,6 +462,8 @@ class DarijaAIApp:
             "الترجمة غادي تبان هنا..."
         )
 
+
+
         self.translate_button = tk.Button(
             main,
             text="✦ Translate to Darija",
@@ -410,12 +474,16 @@ class DarijaAIApp:
             font=("Segoe UI", 14, "bold"),
             relief="flat",
             command=self.start_translation,
-            pady=12
+            pady=8,
+            cursor="hand2"
         )
 
-        self.translate_button.pack(
-            fill="x",
-            pady=(18, 10)
+
+        self.translate_button.grid(
+            row=3,
+            column=0,
+            sticky="ew",
+            pady=(10, 6)
         )
 
         self.status = tk.Label(
@@ -425,10 +493,14 @@ class DarijaAIApp:
             fg=BLUE,
             font=("Segoe UI", 10),
             wraplength=680,
-            pady=10
+            pady=6
         )
 
-        self.status.pack(fill="x")
+        self.status.grid(
+            row=4,
+            column=0,
+            sticky="ew"
+        )
 
         tk.Label(
             main,
@@ -439,7 +511,13 @@ class DarijaAIApp:
             font=("Segoe UI", 9),
             bg=BACKGROUND,
             fg=TEXT
-        ).pack(pady=(12, 0))
+        ).grid(
+            row=5,
+            column=0,
+            sticky="ew",
+            pady=(6, 0)
+        )
+
 
     def show_status(self, message, kind="loading"):
 
@@ -457,10 +535,13 @@ class DarijaAIApp:
             fg=foreground
         )
 
+
+
     def get_text(self):
 
         return self.source_text.get(
-            "1.0", "end-1c"
+            "1.0",
+            "end-1c"
         )
 
 
@@ -468,7 +549,11 @@ class DarijaAIApp:
 
         text = self.get_text()
 
-        length = len(text.encode("utf-16-le")) // 2
+        # Use UTF-16 length to match the Java backend.
+
+        length = len(
+            text.encode("utf-16-le")
+        ) // 2
 
         self.counter.configure(
             text=f"{length} / {MAX_LENGTH}",
@@ -502,11 +587,14 @@ class DarijaAIApp:
             self.show_status("Ready to translate.")
 
 
+
     def language_changed(self, event=None):
 
         self.reset_result()
 
         self.show_status("Ready to translate.")
+
+
 
     def toggle_password(self):
 
@@ -521,13 +609,18 @@ class DarijaAIApp:
         )
 
 
+
     def display_translation(self, text):
 
         self.output.configure(state="normal")
 
         self.output.delete("1.0", "end")
 
-        self.output.insert("1.0", text, "arabic")
+        self.output.insert(
+            "1.0",
+            text,
+            "arabic"
+        )
 
         self.output.configure(state="disabled")
 
@@ -540,8 +633,9 @@ class DarijaAIApp:
             "الترجمة غادي تبان هنا..."
         )
 
-        self.copy_button.configure(state="disabled")
-
+        self.copy_button.configure(
+            state="disabled"
+        )
 
     def clear_text(self):
 
@@ -554,6 +648,7 @@ class DarijaAIApp:
         self.show_status("Ready to translate.")
 
         self.source_text.focus_set()
+
 
 
     def copy_translation(self):
@@ -571,6 +666,7 @@ class DarijaAIApp:
             "✓ Translation copied to clipboard.",
             "success"
         )
+
 
     def set_loading(self, loading):
 
@@ -607,15 +703,24 @@ class DarijaAIApp:
         self.update_counter()
 
 
+
     def start_translation(self):
+
+        # Prevent multiple requests at the same time.
 
         if self.is_translating:
             return
 
         username = self.username.get().strip()
+
         password = self.password.get()
+
         text = self.get_text().strip()
+
         language = self.language.get()
+
+
+        # Validate authentication credentials.
 
         if not username or not password:
 
@@ -625,6 +730,9 @@ class DarijaAIApp:
             )
 
             return
+
+
+        # Validate original text.
 
         if not text:
 
@@ -644,6 +752,8 @@ class DarijaAIApp:
 
             return
 
+        # Prepare the interface.
+
         self.reset_result()
 
         self.set_loading(True)
@@ -652,13 +762,23 @@ class DarijaAIApp:
             "Communicating with our Java REST API..."
         )
 
+
+        # Run the HTTP request in a separate thread
+        # so the graphical interface does not freeze.
+
         worker = threading.Thread(
             target=self.translation_worker,
-            args=(text, language, username, password),
+            args=(
+                text,
+                language,
+                username,
+                password
+            ),
             daemon=True
         )
 
         worker.start()
+
 
     def translation_worker(
             self,
@@ -669,6 +789,9 @@ class DarijaAIApp:
     ):
 
         try:
+
+            # TranslatorClient sends the HTTP request
+            # to the Java RESTful web service.
 
             translation = self.client.translate(
                 text,
@@ -690,8 +813,12 @@ class DarijaAIApp:
         except Exception:
 
             self.results.put(
-                ("error", "An unexpected error occurred.")
+                (
+                    "error",
+                    "An unexpected error occurred."
+                )
             )
+
 
     def poll_results(self):
 
@@ -727,7 +854,13 @@ class DarijaAIApp:
 
             self.set_loading(False)
 
-        self.root.after(100, self.poll_results)
+        # Check the result queue every 100 milliseconds.
+
+        self.root.after(
+            100,
+            self.poll_results
+        )
+
 
 
 if __name__ == "__main__":

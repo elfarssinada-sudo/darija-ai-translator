@@ -1,0 +1,132 @@
+@startuml
+
+title DarijaAI - UML Deployment Diagram
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam nodeBackgroundColor #EFF6FF
+skinparam nodeBorderColor #2563EB
+skinparam artifactBackgroundColor #FDF2F8
+skinparam artifactBorderColor #DB2777
+skinparam cloudBackgroundColor #EFF6FF
+skinparam cloudBorderColor #2563EB
+skinparam arrowColor #475569
+skinparam roundcorner 15
+
+top to bottom direction
+
+node "Windows Computer\n192.168.1.106" as PC <<device>> {
+
+    node "Google Chrome" as Chrome {
+
+        artifact "DarijaAI Extension\nJavaScript / HTML / CSS" as Extension
+
+        artifact "PHP Web Interface" as Browser
+
+    }
+
+    node "PHP Runtime\nPort 8000" as PHP {
+
+        artifact "index.php" as IndexPHP
+
+        artifact "TranslatorClient.php" as PHPClient
+
+    }
+
+    node "Python Runtime" as Python {
+
+        artifact "Tkinter Desktop App\napp.py" as PythonApp
+
+        artifact "translator_client.py" as PythonClient
+
+    }
+
+    node "Node.js / Expo\nMetro - Port 8084" as Expo {
+
+        artifact "React Native Bundle" as Bundle
+
+    }
+
+    node "WildFly Application Server\nHTTP - Port 8082" as WildFly {
+
+        node "Jakarta EE Runtime" {
+
+            artifact "darija-translator.war" as Backend
+
+            component "REST API" as REST
+
+            component "Jakarta Authentication" as Auth
+
+            component "Translation Service" as Service
+
+            component "Gemini Client" as GeminiClient
+
+            Backend ..> REST
+            REST ..> Service
+            REST ..> Auth
+            Service ..> GeminiClient
+
+        }
+
+        component "Elytron Security\nApplicationRealm" as Elytron
+
+        Auth --> Elytron : Validate credentials
+
+    }
+
+}
+
+node "Android Smartphone" as Phone <<device>> {
+
+    node "Expo Go" {
+
+        artifact "DarijaAI Mobile App\nReact Native" as Mobile
+
+    }
+
+}
+
+cloud "Google Cloud" {
+
+    node "Google Gemini API" as Gemini {
+
+        component "Gemini LLM" as LLM
+
+    }
+
+}
+
+Browser --> IndexPHP : HTTP / Port 8000
+
+IndexPHP --> PHPClient : PHP function calls
+
+PythonApp --> PythonClient : Python function calls
+
+Extension --> REST : HTTP / JSON\nBasic Authentication
+
+PHPClient --> REST : HTTP / JSON\nBasic Authentication
+
+PythonClient --> REST : HTTP / JSON\nBasic Authentication
+
+Mobile --> REST : Wi-Fi / HTTP 8082\nJSON / Basic Authentication
+
+Mobile --> Bundle : Load application\nWi-Fi / Port 8084
+
+GeminiClient --> Gemini : HTTPS / Port 443\nJSON / API Key
+
+note right of REST
+    POST /api/translate
+    GET /api/translate/health
+end note
+
+note bottom of Phone
+    Connected to the same
+    local Wi-Fi network.
+end note
+
+note bottom of Gemini
+    Generates Moroccan
+    Darija translations.
+end note
+
+@enduml

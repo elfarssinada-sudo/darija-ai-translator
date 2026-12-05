@@ -1,0 +1,129 @@
+@startuml
+
+title DarijaAI - UML Sequence Diagram
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam sequenceArrowColor #475569
+skinparam sequenceParticipantBackgroundColor #FDF2F8
+skinparam sequenceParticipantBorderColor #DB2777
+skinparam sequenceLifeLineBorderColor #94A3B8
+skinparam sequenceGroupBorderColor #2563EB
+skinparam sequenceGroupBackgroundColor #EFF6FF
+skinparam actorBorderColor #2563EB
+skinparam actorBackgroundColor #EFF6FF
+
+autonumber
+hide footbox
+
+actor "User" as User
+
+participant "Client Application" as Client
+
+box "WildFly / Jakarta EE" #EFF6FF
+
+    participant "Security Layer\nBasicAuthModule / Elytron" as Security
+    participant "TranslatorResource" as Resource
+    participant "TranslationService" as Service
+    participant "GeminiClient" as GeminiClient
+
+end box
+
+participant "Google Gemini API" as Gemini
+
+note over Client
+    Chrome Extension
+    PHP Web Application
+    Python Desktop Application
+    React Native Mobile Application
+end note
+
+User -> Client : Enter credentials and original text
+
+User -> Client : Click Translate
+
+Client -> Client : Validate input\nPrepare JSON and Basic Auth header
+
+Client -> Security : POST /api/translate\nJSON + Authorization header
+
+Security -> Security : Validate credentials
+
+alt Invalid or missing credentials
+
+    Security --> Client : HTTP 401 Unauthorized
+
+    Client --> User : Display authentication error
+
+else Valid credentials
+
+    Security -> Security : Check translator role
+
+    alt Insufficient permissions
+
+        Security --> Client : HTTP 403 Forbidden
+
+        Client --> User : Display access denied
+
+    else Authorized user
+
+        Security -> Resource : Allow REST request
+
+        Resource -> Service : translate(request)
+
+        Service -> Service : Validate text and source language
+
+        alt Invalid request
+
+            Service --> Resource : IllegalArgumentException
+
+            Resource --> Client : HTTP 400 Bad Request
+
+            Client --> User : Display validation error
+
+        else Valid request
+
+            Service -> GeminiClient : translate(text, sourceLanguage)
+
+            GeminiClient -> GeminiClient : Build translation prompt
+
+            GeminiClient -> Gemini : HTTPS POST generateContent\nJSON + API Key
+
+            alt Successful AI response
+
+                Gemini --> GeminiClient : Generated translation (JSON)
+
+                GeminiClient -> GeminiClient : Extract translated text
+
+                GeminiClient --> Service : Moroccan Darija translation
+
+                Service -> Service : Create TranslationResponse
+
+                Service --> Resource : TranslationResponse
+
+                Resource --> Client : HTTP 200 OK + JSON
+
+                Client -> Client : Parse JSON response
+
+                Client --> User : Display translated text
+
+            else Gemini unavailable or request fails
+
+                Gemini --> GeminiClient : Error or no response
+
+                GeminiClient --> Service : Exception
+
+                Service --> Resource : Propagate exception
+
+                Resource --> Client : HTTP 502 / 503 / 504
+
+                Client --> User : Display appropriate error
+
+            end
+
+        end
+
+    end
+
+end
+
+@enduml

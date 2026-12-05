@@ -1,0 +1,154 @@
+
+@startuml
+
+title DarijaAI - UML Class Diagram
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #FDF2F8
+skinparam classBorderColor #DB2777
+skinparam packageBackgroundColor #EFF6FF
+skinparam packageBorderColor #2563EB
+skinparam arrowColor #475569
+skinparam roundcorner 10
+
+hide empty members
+
+package "Configuration" {
+
+    class RestApplication
+
+}
+
+package "REST Resource" {
+
+    class TranslatorResource {
+        - translationService : TranslationService
+        + health() : String
+        + translate(request : TranslationRequest) : Response
+    }
+
+}
+
+package "Business Logic" {
+
+    class TranslationService {
+        - llmClient : LlmClient
+        + translate(request : TranslationRequest) : TranslationResponse
+    }
+
+}
+
+package "LLM Integration" {
+
+    interface LlmClient {
+        + translate(text : String, sourceLanguage : String) : String
+    }
+
+    class GeminiClient {
+        - httpClient : HttpClient
+        + translate(text : String, sourceLanguage : String) : String
+    }
+
+}
+
+package "Data Models" {
+
+    class TranslationRequest {
+        - text : String
+        - sourceLanguage : String
+        + getText() : String
+        + setText(text : String) : void
+        + getSourceLanguage() : String
+        + setSourceLanguage(language : String) : void
+    }
+
+    class TranslationResponse {
+        - translation : String
+        - sourceLanguage : String
+        - targetLanguage : String
+        + getTranslation() : String
+        + getSourceLanguage() : String
+        + getTargetLanguage() : String
+    }
+
+    class ErrorResponse {
+        - error : String
+        + getError() : String
+        + setError(error : String) : void
+    }
+
+}
+
+package "Security" {
+
+    class BasicAuthModule {
+        + initialize()
+        + validateRequest() : AuthStatus
+        + secureResponse() : AuthStatus
+        + cleanSubject()
+        + getSupportedMessageTypes() : Class[]
+    }
+
+    class AuthRegistrationListener {
+        + contextInitialized()
+        + contextDestroyed()
+    }
+
+}
+
+package "Jakarta EE" {
+
+    class Application
+
+    interface ServerAuthModule
+
+    interface ServletContextListener
+
+}
+
+' Inheritance
+Application <|-- RestApplication
+
+' Dependency injection
+TranslatorResource --> TranslationService : injects
+TranslationService --> LlmClient : injects
+
+' Interface implementation
+LlmClient <|.. GeminiClient
+
+' Data model dependencies
+TranslatorResource ..> TranslationRequest : receives
+TranslatorResource ..> TranslationResponse : returns
+TranslatorResource ..> ErrorResponse : returns on failure
+
+TranslationService ..> TranslationRequest : validates
+TranslationService ..> TranslationResponse : creates
+
+' Authentication
+ServerAuthModule <|.. BasicAuthModule
+ServletContextListener <|.. AuthRegistrationListener
+AuthRegistrationListener ..> BasicAuthModule : registers
+
+note right of RestApplication
+    @ApplicationPath("/api")
+end note
+
+note right of TranslatorResource
+    @Path("/translate")
+    GET /health
+    POST /translate
+end note
+
+note right of GeminiClient
+    Communicates with Google
+    Gemini API over HTTPS.
+end note
+
+note bottom of BasicAuthModule
+    HTTP Basic Authentication
+    Role required: translator
+end note
+
+@enduml

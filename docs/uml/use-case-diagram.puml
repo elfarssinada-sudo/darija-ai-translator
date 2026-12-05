@@ -1,0 +1,86 @@
+
+@startuml
+
+title DarijaAI - UML Use Case Diagram
+
+left to right direction
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam actorBorderColor #2563EB
+skinparam actorBackgroundColor #EFF6FF
+skinparam usecaseBackgroundColor #FDF2F8
+skinparam usecaseBorderColor #DB2777
+skinparam rectangleBorderColor #2563EB
+skinparam rectangleBackgroundColor #FFFFFF
+skinparam arrowColor #475569
+
+actor "User" as User
+actor "Google Gemini API" as Gemini
+
+rectangle "DarijaAI System" {
+
+    usecase "Authenticate" as UC1
+
+    usecase "Verify user role" as UC2
+
+    usecase "Translate text\ninto Moroccan Darija" as UC3
+
+    usecase "Enter original text" as UC4
+
+    usecase "Select source language" as UC5
+
+    usecase "Generate AI translation" as UC6
+
+    usecase "Display translation" as UC7
+
+    usecase "Copy translation" as UC8
+
+    usecase "Clear text" as UC9
+
+    usecase "Capture selected\nwebpage text" as UC10
+
+    usecase "Translate using\ncontext menu" as UC11
+
+    usecase "Handle translation errors" as UC12
+
+}
+
+User --> UC1
+User --> UC3
+User --> UC4
+User --> UC5
+User --> UC8
+User --> UC9
+User --> UC10
+User --> UC11
+
+UC3 ..> UC1 : <<include>>
+UC3 ..> UC2 : <<include>>
+UC3 ..> UC6 : <<include>>
+
+UC7 ..> UC3 : <<extend>>\n[successful translation]
+
+UC11 ..> UC3 : <<extend>>\n[context menu action]
+
+UC12 ..> UC3 : <<extend>>\n[request fails]
+
+Gemini -- UC6
+
+note bottom of UC10
+    Chrome extension only
+end note
+
+note bottom of UC11
+    Chrome extension only
+end note
+
+note top of UC3
+    Available through:
+    - Chrome extension
+    - PHP web application
+    - Python desktop application
+    - React Native mobile app
+end note
+
+@enduml

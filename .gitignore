@@ -1,0 +1,43 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+.run/
+
+# Java and Maven
+target/
+out/
+*.class
+*.war
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# React Native and Expo
+node_modules/
+.expo/
+dist/
+
+# Confidential information
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.p12
+credentials.json
+secrets.json
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini

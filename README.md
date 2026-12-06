@@ -531,28 +531,28 @@ are available in the docs/uml directory.
 Represents the backend classes, interfaces
 and relationships.
 
-![Class Diagram](docs/uml/class-diagram.png)
+![Class Diagram](docs/uml/class-diagram.svg)
 
 ### Deployment Diagram
 
 Represents the physical architecture,
 execution environments and network communication.
 
-![Deployment Diagram](docs/uml/deployment-diagram.png)
+![Deployment Diagram](docs/uml/deployment-diagram.svg)
 
 ### Sequence Diagram
 
 Represents the translation request lifecycle,
 authentication, validation and error scenarios.
 
-![Sequence Diagram](docs/uml/sequence-diagram.png)
+![Sequence Diagram](docs/uml/sequence-diagram.svg)
 
 ### Use Case Diagram
 
 Represents the functionalities available to users
 and the interaction with the external AI provider.
 
-![Use Case Diagram](docs/uml/use-case-diagram.png)
+![Use Case Diagram](docs/uml/use-case-diagram.svg)
 
 ## 14. Security Considerations
 

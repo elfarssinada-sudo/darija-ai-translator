@@ -1,7 +1,3 @@
-// ==========================================
-// 1. API CONFIGURATION
-// ==========================================
-
 const API_URL =
     "http://localhost:8082/darija-translator/api/translate";
 
@@ -12,11 +8,6 @@ const CONTEXT_PREFIX = "darija-context-";
 const CONTEXT_EXPIRATION = 120000;
 
 const PLACEHOLDER = "الترجمة غادي تبان هنا...";
-
-
-// ==========================================
-// 2. HTML ELEMENTS
-// ==========================================
 
 const authSection =
     document.getElementById("authSection");
@@ -58,10 +49,6 @@ let isTranslating = false;
 let lastTranslation = "";
 
 
-// ==========================================
-// 3. DISPLAY STATUS MESSAGES
-// ==========================================
-
 function showStatus(message, type = "") {
 
     status.textContent = message;
@@ -70,10 +57,6 @@ function showStatus(message, type = "") {
         type ? `status ${type}` : "status";
 }
 
-
-// ==========================================
-// 4. CHARACTER COUNTER
-// ==========================================
 
 function updateCharacterCount() {
 
@@ -88,11 +71,6 @@ function updateCharacterCount() {
     );
 }
 
-
-// ==========================================
-// 5. RESET THE TRANSLATION RESULT
-// ==========================================
-
 function resetResult() {
 
     lastTranslation = "";
@@ -103,11 +81,6 @@ function resetResult() {
 
     copyButton.disabled = true;
 }
-
-
-// ==========================================
-// 6. SHOW OR HIDE PASSWORD
-// ==========================================
 
 togglePassword.addEventListener("click", () => {
 
@@ -121,11 +94,6 @@ togglePassword.addEventListener("click", () => {
         ? "Hide"
         : "Show";
 });
-
-
-// ==========================================
-// 7. BASIC AUTHENTICATION
-// ==========================================
 
 function hasCredentials() {
 
@@ -161,10 +129,6 @@ function createBasicAuth(user, pass) {
 }
 
 
-// ==========================================
-// 8. LOADING STATE
-// ==========================================
-
 function setLoading(loading) {
 
     isTranslating = loading;
@@ -186,9 +150,6 @@ function setLoading(loading) {
 }
 
 
-// ==========================================
-// 9. HTTP ERROR HANDLING
-// ==========================================
 
 function getErrorMessage(statusCode, data) {
 
@@ -221,11 +182,6 @@ function getErrorMessage(statusCode, data) {
             return `Server error: HTTP ${statusCode}.`;
     }
 }
-
-
-// ==========================================
-// 10. MAIN TRANSLATION FUNCTION
-// ==========================================
 
 async function translateText() {
 
@@ -359,13 +315,8 @@ async function translateText() {
 
             signal: controller.signal,
 
-            // Do not follow unexpected redirects.
 
             redirect: "error",
-
-            // Do not automatically attach cookies.
-            // The explicit Authorization header
-            // still supplies our credentials.
 
             credentials: "omit",
 
@@ -477,19 +428,11 @@ async function translateText() {
 }
 
 
-// ==========================================
-// 11. TRANSLATE BUTTON
-// ==========================================
-
 translateButton.addEventListener(
     "click",
     translateText
 );
 
-
-// ==========================================
-// 12. TEXT INPUT
-// ==========================================
 
 sourceText.addEventListener("input", () => {
 
@@ -511,21 +454,12 @@ sourceText.addEventListener("input", () => {
 });
 
 
-// ==========================================
-// 13. LANGUAGE CHANGE
-// ==========================================
-
 sourceLanguage.addEventListener("change", () => {
 
     resetResult();
 
     showStatus("Ready to translate.");
 });
-
-
-// ==========================================
-// 14. CLEAR BUTTON
-// ==========================================
 
 clearButton.addEventListener("click", () => {
 
@@ -539,11 +473,6 @@ clearButton.addEventListener("click", () => {
 
     sourceText.focus();
 });
-
-
-// ==========================================
-// 15. COPY TRANSLATION
-// ==========================================
 
 copyButton.addEventListener("click", async () => {
 
@@ -571,11 +500,6 @@ copyButton.addEventListener("click", async () => {
         );
     }
 });
-
-
-// ==========================================
-// 16. AUTOMATIC TEXT SELECTION
-// ==========================================
 
 function fillSelectedText(text) {
 
@@ -683,11 +607,6 @@ chrome.runtime.onMessage.addListener(
         });
     }
 );
-
-
-// ==========================================
-// 17. RIGHT-CLICK TRANSLATION
-// ==========================================
 
 // Serialize storage operations.
 
@@ -821,10 +740,6 @@ chrome.tabs.onActivated.addListener(() => {
     queueContextCheck();
 });
 
-
-// ==========================================
-// 18. INITIALIZATION
-// ==========================================
 
 updateCharacterCount();
 

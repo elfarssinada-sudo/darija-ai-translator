@@ -12,6 +12,15 @@
 - **Developed by:** NADA EL FARSSI 
 
 ---
+## 🎬 Project Demonstration
+
+Watch the complete demonstration of DarijaAI, including
+the Java backend, Gemini integration, authentication,
+REST API testing and the four client applications.
+
+[▶ Watch the DarijaAI demonstration video](https://drive.google.com/file/d/1xLTlJeKKIZ0X2JFoHcXG0Zo7fnS142AC/view?usp=sharing)
+
+
 
 ## 1. Project Overview
 
